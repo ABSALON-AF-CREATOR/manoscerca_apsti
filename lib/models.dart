@@ -55,36 +55,52 @@ class TechnicianItem {
 class ClientRequestItem {
   ClientRequestItem({
     required this.id,
+    required this.clientName,
     required this.title,
     required this.category,
     required this.district,
     required this.estimatedFee,
     required this.status,
+    this.assignedTechName,
+    this.assignedTechInitials,
+    this.stage = OrderStage.asignado,
   });
 
   final String id;
+  final String clientName;
   final String title;
   final String category;
   final String district;
   final double estimatedFee;
   String status;
+  String? assignedTechName;
+  String? assignedTechInitials;
+  OrderStage stage;
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'clientName': clientName,
         'title': title,
         'category': category,
         'district': district,
         'estimatedFee': estimatedFee,
         'status': status,
+        'assignedTechName': assignedTechName,
+        'assignedTechInitials': assignedTechInitials,
+        'stage': stage.index,
       };
 
   factory ClientRequestItem.fromJson(Map<String, dynamic> j) => ClientRequestItem(
         id: j['id'] ?? '#MC-019',
+        clientName: j['clientName'] ?? 'Elena Quispe',
         title: j['title'] ?? 'Solicitud',
         category: j['category'] ?? 'Redes',
         district: j['district'] ?? 'Azangaro, Puno',
         estimatedFee: (j['estimatedFee'] ?? 50.0).toDouble(),
         status: j['status'] ?? 'Buscando tecnico',
+        assignedTechName: j['assignedTechName'],
+        assignedTechInitials: j['assignedTechInitials'],
+        stage: OrderStage.values[(j['stage'] ?? 0).clamp(0, 3)],
       );
 }
 

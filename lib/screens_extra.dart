@@ -92,7 +92,7 @@ class _ReceiptAndChatScreenState extends State<ReceiptAndChatScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
-        title: const Text('ORDEN #MC-018'),
+        title: Text('ORDEN ${st.activeOrderId}'),
       ),
       body: Column(
         children: [
@@ -132,13 +132,13 @@ class _ReceiptAndChatScreenState extends State<ReceiptAndChatScreen> {
                                 color: const Color(0xFFE6F4EA),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: const Text('Completado', style: TextStyle(color: Color(0xFF137333), fontWeight: FontWeight.w600, fontSize: 12)),
+                              child: const Text('Activo', style: TextStyle(color: Color(0xFF137333), fontWeight: FontWeight.w600, fontSize: 12)),
                             ),
                           ],
                         ),
                         const Divider(height: 24),
-                        _row('Cliente', 'Elena Quispe (EQ)'),
-                        _row('Tecnico verificado', 'Carlos Mamani (CM)'),
+                        _row('Cliente', st.activeClientName),
+                        _row('Tecnico asignado', st.activeTechName),
                         _row('Ubicacion', st.location),
                         _row('Total del servicio', 'S/ ${st.serviceTotal.toStringAsFixed(2)}'),
                         _row('Comision app (5%)', 'S/ ${st.commission.toStringAsFixed(2)}'),

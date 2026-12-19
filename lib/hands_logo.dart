@@ -35,7 +35,6 @@ class _HandsLogoPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    // Mano izquierda (apoyo)
     final leftHand = Path()
       ..moveTo(w * 0.16, h * 0.62)
       ..lineTo(w * 0.36, h * 0.44)
@@ -44,7 +43,6 @@ class _HandsLogoPainter extends CustomPainter {
       ..quadraticBezierTo(w * 0.34, h * 0.72, w * 0.18, h * 0.72);
     canvas.drawPath(leftHand, stroke);
 
-    // Mano derecha (conexion / servicio)
     final rightHand = Path()
       ..moveTo(w * 0.84, h * 0.56)
       ..lineTo(w * 0.64, h * 0.39)
@@ -53,7 +51,6 @@ class _HandsLogoPainter extends CustomPainter {
       ..quadraticBezierTo(w * 0.68, h * 0.69, w * 0.82, h * 0.68);
     canvas.drawPath(rightHand, stroke);
 
-    // Arco superior de cercania
     canvas.drawArc(
       Rect.fromCenter(center: Offset(w * 0.5, h * 0.30), width: w * 0.36, height: h * 0.22),
       3.4,
