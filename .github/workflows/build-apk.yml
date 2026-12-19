@@ -12,6 +12,18 @@ jobs:
           java-version: "17"
       - run: |
           set -e
+          mkdir -p assets
+          python3 -c '
+          from PIL import Image, ImageDraw
+          img = Image.new("RGBA", (512, 512), (0, 95, 176, 255))
+          d = ImageDraw.Draw(img)
+          d.rounded_rectangle([48, 48, 464, 464], radius=96, fill=(214, 227, 255, 255))
+          d.rounded_rectangle([120, 140, 392, 372], radius=48, fill=(0, 95, 176, 255))
+          d.ellipse([190, 195, 322, 327], outline=(253, 251, 255, 255), width=24)
+          img.save("assets/logo_manoscerca.png")
+          '
+      - run: |
+          set -e
           git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter
           echo "$HOME/flutter/bin" >> $GITHUB_PATH
       - run: |
