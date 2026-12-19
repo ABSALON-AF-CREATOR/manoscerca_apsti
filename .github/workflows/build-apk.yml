@@ -12,47 +12,6 @@ jobs:
           java-version: "17"
       - run: |
           set -e
-          mkdir -p assets
-          python3 - <<'PY'
-          import struct, zlib
-
-          w, h = 512, 512
-          rows = []
-          for y in range(h):
-              row = bytearray([0])
-              for x in range(w):
-                  in_frame = 48 <= x < 464 and 48 <= y < 464
-                  in_badge = 120 <= x < 392 and 140 <= y < 372
-                  if in_badge:
-                      r, g, b = 0, 95, 176
-                  elif in_frame:
-                      r, g, b = 214, 227, 255
-                  else:
-                      r, g, b = 0, 95, 176
-                  row.extend((r, g, b, 255))
-              rows.append(bytes(row))
-
-          raw = zlib.compress(b"".join(rows), level=6)
-
-          def chunk(tag, data):
-              return (
-                  struct.pack("!I", len(data))
-                  + tag
-                  + data
-                  + struct.pack("!I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-              )
-
-          png = (
-              b"\x89PNG\r\n\x1a\n"
-              + chunk(b"IHDR", struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0))
-              + chunk(b"IDAT", raw)
-              + chunk(b"IEND", b"")
-          )
-          with open("assets/logo_manoscerca.png", "wb") as f:
-              f.write(png)
-          PY
-      - run: |
-          set -e
           git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter
           echo "$HOME/flutter/bin" >> $GITHUB_PATH
       - run: |
