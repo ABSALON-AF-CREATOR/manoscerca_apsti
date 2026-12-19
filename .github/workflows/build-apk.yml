@@ -1,44 +1,26 @@
 name: Build ManosCerca APK
-
 on:
   workflow_dispatch:
-
 jobs:
   build-android:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Setup Flutter
-        uses: subositos/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Ensure Android project files exist
-        run: |
+      - run: |
+          git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter
+          echo "$HOME/flutter/bin" >> $GITHUB_PATH
+      - run: |
           if [ ! -f android/build.gradle ] && [ ! -f android/build.gradle.kts ]; then
             flutter create . --platforms=android --org com.arjos.manoscerca --project-name manoscerca_apsti
           fi
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Analyze code
-        run: flutter analyze
-
-      - name: Build Release APK
-        run: flutter build apk --release
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
         with:
           name: manoscerca-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
