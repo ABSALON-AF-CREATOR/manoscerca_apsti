@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'models.dart';
 
 class ManosCercaState extends ChangeNotifier {
-  static const _key = 'manoscerca_state_v4';
+  static const _key = 'manoscerca_state_v6';
 
   bool loaded = false;
   bool seenWelcome = false;
@@ -15,21 +15,21 @@ class ManosCercaState extends ChangeNotifier {
 
   String userName = 'Absalon Ferdinan Puma Quispe';
   String phone = '+51 987 654 321';
-  String location = 'Azangaro, Puno';
+  String location = 'Azángaro, Puno';
   String operatorCode = 'OP-Q10-01';
 
   bool connectedAsTech = true;
   bool documentAttached = true;
-  String urgentTicketStatus = 'Pendiente de atencion';
+  String urgentTicketStatus = 'Pendiente de atención';
 
   final List<String> specialties = [
-    'Reparacion de Computadoras',
+    'Reparación de Computadoras',
     'Redes',
     'Electricidad',
-    'Gasfiteria',
+    'Gasfitería',
   ];
   final Set<String> selectedSpecialties = {
-    'Reparacion de Computadoras',
+    'Reparación de Computadoras',
     'Redes',
   };
 
@@ -40,7 +40,7 @@ class ManosCercaState extends ChangeNotifier {
   String activeTechName = 'Carlos Mamani';
   String activeTechInitials = 'CM';
   String activeOrderId = '#MC-018';
-  String activeOrderTitle = 'Reparacion de laptop';
+  String activeOrderTitle = 'Reparación de laptop';
 
   List<String> stageTimes = ['09:10', '09:20', '09:35', '10:15'];
 
@@ -86,9 +86,9 @@ class ManosCercaState extends ChangeNotifier {
     ClientRequestItem(
       id: '#MC-018',
       clientName: 'Elena Quispe',
-      title: 'Reparacion de laptop y limpieza',
-      category: 'Reparacion de Computadoras',
-      district: 'Azangaro, Puno',
+      title: 'Reparación de laptop y limpieza',
+      category: 'Reparación de Computadoras',
+      district: 'Azángaro, Puno',
       estimatedFee: 50.0,
       status: 'Completado',
       assignedTechName: 'Carlos Mamani',
@@ -98,24 +98,24 @@ class ManosCercaState extends ChangeNotifier {
     ClientRequestItem(
       id: '#MC-021',
       clientName: 'Elena Quispe',
-      title: 'Configuracion de router Wi-Fi',
+      title: 'Configuración de router Wi-Fi',
       category: 'Redes',
-      district: 'Plaza de Armas, Azangaro',
+      district: 'Plaza de Armas, Azángaro',
       estimatedFee: 35.0,
-      status: 'Buscando tecnico',
+      status: 'Buscando técnico',
       stage: OrderStage.asignado,
     ),
   ];
 
   List<ActivityLog> logs = [
     ActivityLog(time: '10:15', title: 'Cobro finalizado', detail: 'Orden #MC-018 · S/ 50.00'),
-    ActivityLog(time: '09:35', title: 'Servicio en proceso', detail: 'Elena Quispe <-> Carlos Mamani'),
+    ActivityLog(time: '09:35', title: 'Servicio en proceso', detail: 'Elena Quispe ↔ Carlos Mamani'),
     ActivityLog(time: '09:20', title: 'En camino', detail: 'Carlos Mamani en ruta'),
     ActivityLog(time: '09:10', title: 'Asignado', detail: 'Orden #MC-018 asignada'),
   ];
 
   List<String> chatMessages = [
-    'Elena Quispe: Gracias por revisar la laptop, quedo excelente.',
+    'Elena Quispe: Gracias por revisar la laptop, quedó excelente.',
     'Carlos Mamani: Listo, comprobante #MC-018 emitido por S/ 50.00.',
   ];
 
@@ -264,7 +264,7 @@ class ManosCercaState extends ChangeNotifier {
     }
     role = targetRole;
     isLoggedIn = true;
-    _log('Inicio de sesion', 'Rol activo: ${targetRole.name.toUpperCase()}');
+    _log('Inicio de sesión', 'Rol activo: ${targetRole.name.toUpperCase()}');
     _save();
     notifyListeners();
     return true;
@@ -307,14 +307,14 @@ class ManosCercaState extends ChangeNotifier {
       }
     }
 
-    _log('Registro completado', '$userName como ${targetRole.name.toUpperCase()}');
+    _log('Registro completado', '\$userName como ${targetRole.name.toUpperCase()}');
     _save();
     notifyListeners();
   }
 
   void logout() {
     isLoggedIn = false;
-    _log('Cerrar sesion', 'Volvio a iniciar sesion por rol');
+    _log('Cerrar sesión', 'Volvió a iniciar sesión por rol');
     _save();
     notifyListeners();
   }
@@ -327,7 +327,7 @@ class ManosCercaState extends ChangeNotifier {
     userName = name.trim().isEmpty ? userName : name.trim();
     phone = phoneValue.trim().isEmpty ? phone : phoneValue.trim();
     location = locationValue.trim().isEmpty ? location : locationValue.trim();
-    _log('Perfil actualizado', '$userName · $location');
+    _log('Perfil actualizado', '\$userName · \$location');
     _save();
     notifyListeners();
   }
@@ -344,7 +344,7 @@ class ManosCercaState extends ChangeNotifier {
 
   void setDocumentAttached(bool v) {
     documentAttached = v;
-    _log('Verificacion DNI', v ? 'Adjunto verificado' : 'Pendiente de subir');
+    _log('Verificación DNI', v ? 'Adjunto verificado' : 'Pendiente de subir');
     _save();
     notifyListeners();
   }
@@ -366,7 +366,7 @@ class ManosCercaState extends ChangeNotifier {
     if (index < 0 || index >= technicians.length) return;
     technicians[index].approved = approved;
     _log(
-      approved ? 'Tecnico aprobado' : 'Tecnico rechazado',
+      approved ? 'Técnico aprobado' : 'Técnico rechazado',
       '${technicians[index].name} (${technicians[index].specialty})',
     );
     _save();
@@ -374,7 +374,7 @@ class ManosCercaState extends ChangeNotifier {
   }
 
   void attendUrgentTicket() {
-    urgentTicketStatus = 'En atencion por Operador';
+    urgentTicketStatus = 'En atención por Operador';
     _log('Ticket urgente #1042', 'Atendido en tiempo real');
     _save();
     notifyListeners();
@@ -385,7 +385,7 @@ class ManosCercaState extends ChangeNotifier {
     required String category,
     required double fee,
   }) {
-    final cleanTitle = title.trim().isEmpty ? 'Soporte tecnico a domicilio' : title.trim();
+    final cleanTitle = title.trim().isEmpty ? 'Soporte técnico a domicilio' : title.trim();
     final id = '#MC-${100 + clientRequests.length + 20}';
     final req = ClientRequestItem(
       id: id,
@@ -394,7 +394,7 @@ class ManosCercaState extends ChangeNotifier {
       category: category,
       district: location,
       estimatedFee: fee,
-      status: 'Buscando tecnico',
+      status: 'Buscando técnico',
       stage: OrderStage.asignado,
     );
     clientRequests.insert(0, req);
@@ -406,7 +406,7 @@ class ManosCercaState extends ChangeNotifier {
     serviceTotal = fee;
     stage = OrderStage.asignado;
     stageTimes[0] = _now();
-    _log('Nueva solicitud cliente', '$id · $userName · $cleanTitle');
+    _log('Nueva solicitud cliente', '\$id · \$userName · \$cleanTitle');
     _save();
     notifyListeners();
   }
@@ -435,7 +435,7 @@ class ManosCercaState extends ChangeNotifier {
     stage = OrderStage.enCamino;
     stageTimes[1] = _now();
 
-    _log('Servicio tomado', '${req.id}: $techName atendera a ${req.clientName}');
+    _log('Servicio tomado', '${req.id}: \$techName atenderá a ${req.clientName}');
     _save();
     notifyListeners();
   }
@@ -458,7 +458,7 @@ class ManosCercaState extends ChangeNotifier {
     stage = OrderStage.asignado;
     stageTimes[0] = _now();
 
-    _log('Tecnico asignado', '${req.id} -> ${tech.name}');
+    _log('Técnico asignado', '${req.id} → ${tech.name}');
     _save();
     notifyListeners();
   }
@@ -475,7 +475,7 @@ class ManosCercaState extends ChangeNotifier {
           r.status = stage == OrderStage.cobrado ? 'Completado' : labels[next];
         }
       }
-      _log('Orden $activeOrderId', labels[next]);
+      _log('Orden \$activeOrderId', labels[next]);
       _save();
       notifyListeners();
     }
@@ -490,7 +490,7 @@ class ManosCercaState extends ChangeNotifier {
         r.status = 'Asignado';
       }
     }
-    _log('Orden reiniciada', '$activeOrderId en Asignado');
+    _log('Orden reiniciada', '\$activeOrderId en Asignado');
     _save();
     notifyListeners();
   }
@@ -499,7 +499,7 @@ class ManosCercaState extends ChangeNotifier {
     lastClientStarsForTech = stars;
     technicians.first.ratingSum += stars;
     technicians.first.ratingCount += 1;
-    _log('Calificacion Cliente', '$stars estrellas para $activeTechName');
+    _log('Calificación Cliente', '\$stars estrellas para \$activeTechName');
     _save();
     notifyListeners();
   }
@@ -507,7 +507,7 @@ class ManosCercaState extends ChangeNotifier {
   void sendChatMessage(String text) {
     final clean = text.trim();
     if (clean.isEmpty) return;
-    chatMessages.add('$userName: $clean');
+    chatMessages.add('\$userName: \$clean');
     _log('Mensaje enviado', clean);
     _save();
     notifyListeners();

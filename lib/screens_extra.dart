@@ -101,7 +101,7 @@ class _ReceiptAndChatScreenState extends State<ReceiptAndChatScreen> {
             child: SegmentedButton<int>(
               segments: const [
                 ButtonSegment(value: 0, label: Text('Comprobante'), icon: Icon(Icons.receipt_long)),
-                ButtonSegment(value: 1, label: Text('Conversacion'), icon: Icon(Icons.chat_bubble_outline)),
+                ButtonSegment(value: 1, label: Text('Conversación'), icon: Icon(Icons.chat_bubble_outline)),
               ],
               selected: {_section},
               onSelectionChanged: (s) => setState(() => _section = s.first),
@@ -125,7 +125,7 @@ class _ReceiptAndChatScreenState extends State<ReceiptAndChatScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Comprobante electronico', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                            const Text('Comprobante electrónico', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
@@ -138,11 +138,11 @@ class _ReceiptAndChatScreenState extends State<ReceiptAndChatScreen> {
                         ),
                         const Divider(height: 24),
                         _row('Cliente', st.activeClientName),
-                        _row('Tecnico asignado', st.activeTechName),
-                        _row('Ubicacion', st.location),
+                        _row('Técnico asignado', st.activeTechName),
+                        _row('Ubicación', st.location),
                         _row('Total del servicio', 'S/ ${st.serviceTotal.toStringAsFixed(2)}'),
-                        _row('Comision app (5%)', 'S/ ${st.commission.toStringAsFixed(2)}'),
-                        _row('Tecnico recibe', 'S/ ${st.netTechnician.toStringAsFixed(2)}'),
+                        _row('Comisión app (5%)', 'S/ ${st.commission.toStringAsFixed(2)}'),
+                        _row('Técnico recibe', 'S/ ${st.netTechnician.toStringAsFixed(2)}'),
                       ],
                     ),
                   ),

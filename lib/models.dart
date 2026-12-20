@@ -41,7 +41,7 @@ class TechnicianItem {
 
   factory TechnicianItem.fromJson(Map<String, dynamic> j) => TechnicianItem(
         initials: j['initials'] ?? 'MC',
-        name: j['name'] ?? 'Tecnico',
+        name: j['name'] ?? 'Técnico',
         specialty: j['specialty'] ?? 'Soporte',
         ratingSum: (j['ratingSum'] ?? 24.0).toDouble(),
         ratingCount: j['ratingCount'] ?? 5,
@@ -95,9 +95,9 @@ class ClientRequestItem {
         clientName: j['clientName'] ?? 'Elena Quispe',
         title: j['title'] ?? 'Solicitud',
         category: j['category'] ?? 'Redes',
-        district: j['district'] ?? 'Azangaro, Puno',
+        district: j['district'] ?? 'Azángaro, Puno',
         estimatedFee: (j['estimatedFee'] ?? 50.0).toDouble(),
-        status: j['status'] ?? 'Buscando tecnico',
+        status: j['status'] ?? 'Buscando técnico',
         assignedTechName: j['assignedTechName'],
         assignedTechInitials: j['assignedTechInitials'],
         stage: OrderStage.values[(j['stage'] ?? 0).clamp(0, 3)],

@@ -82,7 +82,7 @@ class WelcomeSplashScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               const Text(
-                'Explora como funciona antes de registrarte o inicia sesion con tu rol.',
+                'Explora cómo funciona antes de registrarte o inicia sesión con tu rol.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
               ),
@@ -132,6 +132,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
   Widget build(BuildContext context) {
     final st = context.watch<ManosCercaState>();
     final isRegistered = st.isRoleRegistered(_selectedRole);
+    final roleLabel = _selectedRole == UserRole.cliente ? 'Cliente' : 'Técnico';
 
     return Scaffold(
       appBar: AppBar(
@@ -155,7 +156,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('ManosCerca', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                    Text('Servicios locales verificados · Azangaro', style: TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
+                    Text('Servicios locales verificados · Azángaro', style: TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
                   ],
                 ),
               ],
@@ -173,16 +174,16 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                   Text('Vista previa antes de entrar', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF0A58CA))),
                   SizedBox(height: 4),
                   Text(
-                    '• Cliente: publica fallas y elige que tecnico aprobado lo atiende.\n'
-                    '• Tecnico: ve solicitudes publicadas por clientes y toma el servicio.\n'
-                    '• Operador: aprueba tecnicos, atiende tickets urgentes y supervisa ordenes.',
+                    '• Cliente: publica fallas y elige qué técnico aprobado lo atiende.\n'
+                    '• Técnico: ve solicitudes publicadas por clientes y toma el servicio.\n'
+                    '• Operador: aprueba técnicos, atiende tickets urgentes y supervisa órdenes.',
                     style: TextStyle(fontSize: 12.5, height: 1.35),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Selecciona tu rol para iniciar sesion o registrarte', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+            const Text('Selecciona tu rol para iniciar sesión o registrarte', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
             const SizedBox(height: 10),
             _RoleChoice(
               title: 'Cliente',
@@ -196,7 +197,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
             ),
             const SizedBox(height: 8),
             _RoleChoice(
-              title: 'Tecnico / Especialista',
+              title: 'Técnico / Especialista',
               subtitle: st.isRoleRegistered(UserRole.tecnico) ? 'Cuenta registrada' : 'Requiere registro para tomar trabajos',
               icon: Icons.build_outlined,
               selected: _selectedRole == UserRole.tecnico,
@@ -208,7 +209,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
             const SizedBox(height: 8),
             _RoleChoice(
               title: 'Operador',
-              subtitle: 'Acceso con codigo institucional (OP-Q10-01)',
+              subtitle: 'Acceso con código institucional (OP-Q10-01)',
               icon: Icons.shield_outlined,
               selected: _selectedRole == UserRole.operador,
               onTap: () => setState(() {
@@ -221,7 +222,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
               TextField(
                 controller: _opCode,
                 decoration: const InputDecoration(
-                  labelText: 'Codigo de operador',
+                  labelText: 'Código de operador',
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(),
@@ -233,15 +234,15 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                 onPressed: () {
                   final ok = st.loginRole(targetRole: UserRole.operador, code: _opCode.text);
                   if (!ok) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Codigo invalido. Usa OP-Q10-01')));
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Código inválido. Usa OP-Q10-01')));
                   }
                 },
-                child: const Text('Iniciar sesion como Operador'),
+                child: const Text('Iniciar sesión como Operador'),
               ),
             ] else ...[
               SegmentedButton<bool>(
                 segments: const [
-                  ButtonSegment(value: false, label: Text('Iniciar sesion')),
+                  ButtonSegment(value: false, label: Text('Iniciar sesión')),
                   ButtonSegment(value: true, label: Text('Registrarme')),
                 ],
                 selected: {_registerMode},
@@ -251,9 +252,9 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
               if (_registerMode) ...[
                 TextField(controller: _name, decoration: const InputDecoration(labelText: 'Nombre completo', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
                 const SizedBox(height: 8),
-                TextField(controller: _phone, decoration: const InputDecoration(labelText: 'Telefono', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
+                TextField(controller: _phone, decoration: const InputDecoration(labelText: 'Teléfono', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
                 const SizedBox(height: 8),
-                TextField(controller: _loc, decoration: const InputDecoration(labelText: 'Ubicacion', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
+                TextField(controller: _loc, decoration: const InputDecoration(labelText: 'Ubicación', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
                 const SizedBox(height: 12),
                 FilledButton(
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
@@ -263,7 +264,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                     phoneValue: _phone.text,
                     locationValue: _loc.text,
                   ),
-                  child: Text('Registrar y entrar como \${_selectedRole == UserRole.cliente ? "Cliente" : "Tecnico"}'),
+                  child: Text('Registrar y entrar como \$roleLabel'),
                 ),
               ] else ...[
                 FilledButton(
@@ -273,11 +274,11 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                     if (!ok) {
                       setState(() => _registerMode = true);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Aun no estas registrado en este rol. Completa tu registro.')),
+                        const SnackBar(content: Text('Aún no estás registrado en este rol. Completa tu registro.')),
                       );
                     }
                   },
-                  child: Text('Iniciar sesion como \${_selectedRole == UserRole.cliente ? "Cliente" : "Tecnico"}'),
+                  child: Text('Iniciar sesión como \$roleLabel'),
                 ),
               ],
             ],
@@ -352,6 +353,7 @@ class _RoleShellState extends State<RoleShell> {
     final pages = _pagesForRole(st.role);
     final navItems = _navForRole(st.role);
     final safeIndex = _navIndex.clamp(0, pages.length - 1);
+    final firstName = st.userName.split(' ').first;
 
     return Scaffold(
       appBar: AppBar(
@@ -366,7 +368,7 @@ class _RoleShellState extends State<RoleShell> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('ManosCerca', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                Text('\${st.role.name.toUpperCase()} · \${st.userName.split(" ").first}', style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                Text('${st.role.name.toUpperCase()} · \$firstName', style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
               ],
             ),
           ],
@@ -378,7 +380,7 @@ class _RoleShellState extends State<RoleShell> {
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RecordsHistoryScreen())),
           ),
           IconButton(
-            tooltip: 'Cerrar sesion',
+            tooltip: 'Cerrar sesión',
             icon: const Icon(Icons.logout),
             onPressed: st.logout,
           ),
@@ -400,7 +402,7 @@ class _RoleShellState extends State<RoleShell> {
       case UserRole.operador:
         return const [
           NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Panel'),
-          NavigationDestination(icon: Icon(Icons.work_outline), label: 'Ordenes'),
+          NavigationDestination(icon: Icon(Icons.work_outline), label: 'Órdenes'),
           NavigationDestination(icon: Icon(Icons.person_outline), label: 'Cuenta'),
         ];
       case UserRole.tecnico:
@@ -454,8 +456,8 @@ class TechRequestsFeedView extends StatelessWidget {
       children: [
         const Text('SOLICITUDES DE CLIENTES', style: TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w800, fontSize: 12)),
         const SizedBox(height: 4),
-        const Text('Clientes buscando tecnico', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
-        Text('Disponibles en \${st.location} · \${st.openRequestsCount} sin asignar', style: const TextStyle(color: Color(0xFF64748B))),
+        const Text('Clientes buscando técnico', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+        Text('Disponibles en ${st.location} · ${st.openRequestsCount} sin asignar', style: const TextStyle(color: Color(0xFF64748B))),
         const SizedBox(height: 14),
         ...st.clientRequests.map(
           (req) => Container(
@@ -468,12 +470,12 @@ class TechRequestsFeedView extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('\${req.id} · \${req.clientName}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    Text('${req.id} · ${req.clientName}', style: const TextStyle(fontWeight: FontWeight.w800)),
                     Chip(label: Text(req.status)),
                   ],
                 ),
                 Text(req.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                Text('\${req.category} · \${req.district} · S/ \${req.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
+                Text('${req.category} · ${req.district} · S/ ${req.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
                 const SizedBox(height: 10),
                 if (req.assignedTechName == null)
                   FilledButton.icon(
@@ -485,7 +487,7 @@ class TechRequestsFeedView extends StatelessWidget {
                     label: const Text('Tomar servicio'),
                   )
                 else
-                  Text('Asignado a: \${req.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
+                  Text('Asignado a: ${req.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
               ],
             ),
           ),
@@ -505,7 +507,7 @@ class ClientRequestView extends StatefulWidget {
 
 class _ClientRequestViewState extends State<ClientRequestView> {
   final _desc = TextEditingController();
-  String _category = 'Reparacion de Computadoras';
+  String _category = 'Reparación de Computadoras';
   double _fee = 50.0;
 
   @override
@@ -524,7 +526,7 @@ class _ClientRequestViewState extends State<ClientRequestView> {
       children: [
         const Text('SOLICITAR SERVICIO', style: TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w800, fontSize: 12)),
         const SizedBox(height: 4),
-        const Text('¿Que necesitas resolver hoy?', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+        const Text('¿Qué necesitas resolver hoy?', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
@@ -544,14 +546,14 @@ class _ClientRequestViewState extends State<ClientRequestView> {
                 decoration: const InputDecoration(labelText: 'Describe el problema', hintText: 'Ej. Formateo de laptop o cableado', border: OutlineInputBorder()),
               ),
               const SizedBox(height: 10),
-              Text('Presupuesto estimado: S/ \${_fee.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text('Presupuesto estimado: S/ ${_fee.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
               Slider(value: _fee, min: 25, max: 150, divisions: 25, onChanged: (v) => setState(() => _fee = v)),
               FilledButton.icon(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
                 onPressed: () {
                   st.createClientRequest(title: _desc.text, category: _category, fee: _fee);
                   _desc.clear();
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Solicitud publicada. Ya es visible para los tecnicos.')));
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Solicitud publicada. Ya es visible para los técnicos.')));
                 },
                 icon: const Icon(Icons.send),
                 label: const Text('Publicar solicitud'),
@@ -560,7 +562,7 @@ class _ClientRequestViewState extends State<ClientRequestView> {
           ),
         ),
         const SizedBox(height: 16),
-        const Text('Mis solicitudes y asignacion de tecnico', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+        const Text('Mis solicitudes y asignación de técnico', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
         const SizedBox(height: 8),
         ...st.clientRequests.map(
           (r) => Container(
@@ -573,11 +575,11 @@ class _ClientRequestViewState extends State<ClientRequestView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('\${r.id} · \${r.title}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text('${r.id} · ${r.title}', style: const TextStyle(fontWeight: FontWeight.w700)),
                     Chip(label: Text(r.status)),
                   ],
                 ),
-                Text('Cliente: \${r.clientName} · S/ \${r.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
+                Text('Cliente: ${r.clientName} · S/ ${r.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
                 const SizedBox(height: 8),
                 if (r.assignedTechName == null && approvedTechs.isNotEmpty)
                   Wrap(
@@ -589,13 +591,13 @@ class _ClientRequestViewState extends State<ClientRequestView> {
                               st.assignTechnicianToRequest(r.id, t);
                               widget.onCreatedGoOrder();
                             },
-                            child: Text('Asignar a \${t.name}'),
+                            child: Text('Asignar a ${t.name}'),
                           ),
                         )
                         .toList(),
                   )
                 else if (r.assignedTechName != null)
-                  Text('Tecnico asignado: \${r.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
+                  Text('Técnico asignado: ${r.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
               ],
             ),
           ),
@@ -627,7 +629,7 @@ class TechVerificationView extends StatelessWidget {
         SwitchListTile(
           tileColor: Colors.white,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Color(0xFFE2E8F0))),
-          title: const Text('Estado en linea para recibir ordenes', style: TextStyle(fontWeight: FontWeight.w600)),
+          title: const Text('Estado en línea para recibir órdenes', style: TextStyle(fontWeight: FontWeight.w600)),
           value: st.connectedAsTech,
           onChanged: st.toggleTechConnected,
         ),
@@ -650,7 +652,7 @@ class TechVerificationView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Tarifa minima (S/): \${st.minTariff.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text('Tarifa mínima (S/): ${st.minTariff.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
               Slider(value: st.minTariff, min: 20, max: 120, divisions: 20, onChanged: st.setMinTariff),
             ],
           ),
@@ -670,14 +672,14 @@ class OperatorPanelView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Text('Todo bajo supervision', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
-        Text('Resumen de actividad · \${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
+        const Text('Todo bajo supervisión', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+        Text('Resumen de actividad · ${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
         const SizedBox(height: 14),
         Row(
           children: [
-            Expanded(child: _Kpi(value: '\${st.activeTechniciansCount}', label: 'Tecnicos activos')),
+            Expanded(child: _Kpi(value: '${st.activeTechniciansCount}', label: 'Técnicos activos')),
             const SizedBox(width: 10),
-            Expanded(child: _Kpi(value: '\${st.servicesTodayCount}', label: 'Servicios hoy')),
+            Expanded(child: _Kpi(value: '${st.servicesTodayCount}', label: 'Servicios hoy')),
           ],
         ),
         const SizedBox(height: 12),
@@ -687,8 +689,8 @@ class OperatorPanelView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Ticket urgente · #1042 (\${st.urgentTicketStatus})', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF92400E))),
-              TextButton(onPressed: st.attendUrgentTicket, child: const Text('Atender ticket ->')),
+              Text('Ticket urgente · #1042 (${st.urgentTicketStatus})', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF92400E))),
+              TextButton(onPressed: st.attendUrgentTicket, child: const Text('Atender ticket →')),
             ],
           ),
         ),
@@ -704,8 +706,8 @@ class OperatorPanelView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('\${t.initials} · \${t.name} (\${t.approved ? "Aprobado" : "Pendiente"})', style: const TextStyle(fontWeight: FontWeight.w700)),
-                Text('\${t.specialty} · \${t.docLabel} · \${t.receivedLabel}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12)),
+                Text('${t.initials} · ${t.name} (${t.approved ? "Aprobado" : "Pendiente"})', style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text('${t.specialty} · ${t.docLabel} · ${t.receivedLabel}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -738,12 +740,12 @@ class OrderTrackingView extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('ORDEN \${st.activeOrderId}', style: const TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w700, fontSize: 12)),
+            Text('ORDEN ${st.activeOrderId}', style: const TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w700, fontSize: 12)),
             Chip(label: Text(isDone ? 'Completado' : labels[st.stage.index])),
           ],
         ),
         const Text('Tu equipo, listo de nuevo', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
-        Text('\${st.activeOrderTitle} · \${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
+        Text('${st.activeOrderTitle} · ${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(14),
@@ -761,7 +763,7 @@ class OrderTrackingView extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReceiptAndChatScreen(initialTab: 1))),
                 icon: const Icon(Icons.chat_bubble_outline),
-                label: const Text('Ver conversacion'),
+                label: const Text('Ver conversación'),
               ),
             ],
           ),
@@ -789,7 +791,7 @@ class OrderTrackingView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Total S/ \${st.serviceTotal.toStringAsFixed(2)} | Comision S/ \${st.commission.toStringAsFixed(2)} | Neto S/ \${st.netTechnician.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text('Total S/ ${st.serviceTotal.toStringAsFixed(2)} | Comisión S/ ${st.commission.toStringAsFixed(2)} | Neto S/ ${st.netTechnician.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
               FilledButton.icon(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
@@ -847,9 +849,9 @@ class _ProfileSettingsViewState extends State<ProfileSettingsView> {
         const SizedBox(height: 12),
         TextField(controller: _name, decoration: const InputDecoration(labelText: 'Nombre completo', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
         const SizedBox(height: 10),
-        TextField(controller: _phone, decoration: const InputDecoration(labelText: 'Telefono', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
+        TextField(controller: _phone, decoration: const InputDecoration(labelText: 'Teléfono', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
         const SizedBox(height: 10),
-        TextField(controller: _loc, decoration: const InputDecoration(labelText: 'Ubicacion', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
+        TextField(controller: _loc, decoration: const InputDecoration(labelText: 'Ubicación', filled: true, fillColor: Colors.white, border: OutlineInputBorder())),
         const SizedBox(height: 12),
         FilledButton(
           onPressed: () {
@@ -859,7 +861,7 @@ class _ProfileSettingsViewState extends State<ProfileSettingsView> {
           child: const Text('Guardar cambios'),
         ),
         const SizedBox(height: 12),
-        OutlinedButton.icon(onPressed: st.logout, icon: const Icon(Icons.logout), label: const Text('Cerrar sesion / Cambiar rol')),
+        OutlinedButton.icon(onPressed: st.logout, icon: const Icon(Icons.logout), label: const Text('Cerrar sesión / Cambiar rol')),
       ],
     );
   }
