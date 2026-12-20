@@ -264,7 +264,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                     phoneValue: _phone.text,
                     locationValue: _loc.text,
                   ),
-                  child: Text('Registrar y entrar como \$roleLabel'),
+                  child: Text('Registrar y entrar como $roleLabel'),
                 ),
               ] else ...[
                 FilledButton(
@@ -278,7 +278,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                       );
                     }
                   },
-                  child: Text('Iniciar sesión como \$roleLabel'),
+                  child: Text('Iniciar sesión como $roleLabel'),
                 ),
               ],
             ],
@@ -368,7 +368,7 @@ class _RoleShellState extends State<RoleShell> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('ManosCerca', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                Text('${st.role.name.toUpperCase()} · \$firstName', style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                Text('${st.role.name.toUpperCase()} · $firstName', style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
               ],
             ),
           ],

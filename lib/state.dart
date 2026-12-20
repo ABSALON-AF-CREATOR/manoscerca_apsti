@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'models.dart';
 
 class ManosCercaState extends ChangeNotifier {
-  static const _key = 'manoscerca_state_v6';
+  static const _key = 'manoscerca_state_v7';
 
   bool loaded = false;
   bool seenWelcome = false;
@@ -307,7 +307,7 @@ class ManosCercaState extends ChangeNotifier {
       }
     }
 
-    _log('Registro completado', '\$userName como ${targetRole.name.toUpperCase()}');
+    _log('Registro completado', '$userName como ${targetRole.name.toUpperCase()}');
     _save();
     notifyListeners();
   }
@@ -327,7 +327,7 @@ class ManosCercaState extends ChangeNotifier {
     userName = name.trim().isEmpty ? userName : name.trim();
     phone = phoneValue.trim().isEmpty ? phone : phoneValue.trim();
     location = locationValue.trim().isEmpty ? location : locationValue.trim();
-    _log('Perfil actualizado', '\$userName · \$location');
+    _log('Perfil actualizado', '$userName · $location');
     _save();
     notifyListeners();
   }
@@ -406,7 +406,7 @@ class ManosCercaState extends ChangeNotifier {
     serviceTotal = fee;
     stage = OrderStage.asignado;
     stageTimes[0] = _now();
-    _log('Nueva solicitud cliente', '\$id · \$userName · \$cleanTitle');
+    _log('Nueva solicitud cliente', '$id · $userName · $cleanTitle');
     _save();
     notifyListeners();
   }
@@ -435,7 +435,7 @@ class ManosCercaState extends ChangeNotifier {
     stage = OrderStage.enCamino;
     stageTimes[1] = _now();
 
-    _log('Servicio tomado', '${req.id}: \$techName atenderá a ${req.clientName}');
+    _log('Servicio tomado', '${req.id}: $techName atenderá a ${req.clientName}');
     _save();
     notifyListeners();
   }
@@ -475,7 +475,7 @@ class ManosCercaState extends ChangeNotifier {
           r.status = stage == OrderStage.cobrado ? 'Completado' : labels[next];
         }
       }
-      _log('Orden \$activeOrderId', labels[next]);
+      _log('Orden $activeOrderId', labels[next]);
       _save();
       notifyListeners();
     }
@@ -490,7 +490,7 @@ class ManosCercaState extends ChangeNotifier {
         r.status = 'Asignado';
       }
     }
-    _log('Orden reiniciada', '\$activeOrderId en Asignado');
+    _log('Orden reiniciada', '$activeOrderId en Asignado');
     _save();
     notifyListeners();
   }
@@ -499,7 +499,7 @@ class ManosCercaState extends ChangeNotifier {
     lastClientStarsForTech = stars;
     technicians.first.ratingSum += stars;
     technicians.first.ratingCount += 1;
-    _log('Calificación Cliente', '\$stars estrellas para \$activeTechName');
+    _log('Calificación Cliente', '$stars estrellas para $activeTechName');
     _save();
     notifyListeners();
   }
@@ -507,7 +507,7 @@ class ManosCercaState extends ChangeNotifier {
   void sendChatMessage(String text) {
     final clean = text.trim();
     if (clean.isEmpty) return;
-    chatMessages.add('\$userName: \$clean');
+    chatMessages.add('$userName: $clean');
     _log('Mensaje enviado', clean);
     _save();
     notifyListeners();
