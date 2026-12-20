@@ -47,7 +47,59 @@ class RootGate extends StatelessWidget {
     if (!st.loaded) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+    if (!st.seenWelcome) {
+      return const WelcomeSplashScreen();
+    }
     return st.isLoggedIn ? const RoleShell() : const AuthGatewayScreen();
+  }
+}
+
+class WelcomeSplashScreen extends StatelessWidget {
+  const WelcomeSplashScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = context.read<ManosCercaState>();
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(),
+              const HandsBrandLogo(size: 88),
+              const SizedBox(height: 20),
+              const Text(
+                'ManosCerca',
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Bienvenido a ManosCerca: ayuda confiable cerca de ti.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16, color: Color(0xFF475569), height: 1.35),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Explora como funciona antes de registrarte o inicia sesion con tu rol.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              ),
+              const Spacer(),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+                onPressed: st.completeWelcome,
+                child: const Text('Continuar'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -82,9 +134,18 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
     final isRegistered = st.isRoleRegistered(_selectedRole);
 
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        actions: [
+          TextButton(
+            onPressed: st.reopenWelcome,
+            child: const Text('Bienvenida'),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
           children: [
             Row(
               children: [
@@ -99,7 +160,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
@@ -111,13 +172,16 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                 children: [
                   Text('Vista previa antes de entrar', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF0A58CA))),
                   SizedBox(height: 4),
-                  Text('• Cliente: publica fallas y elige que tecnico aprobado lo atiende.
-• Tecnico: ve solicitudes publicadas por clientes y toma el servicio.
-• Operador: aprueba tecnicos, atiende tickets urgentes y supervisa ordenes.', style: TextStyle(fontSize: 12.5)),
+                  Text(
+                    '• Cliente: publica fallas y elige que tecnico aprobado lo atiende.\n'
+                    '• Tecnico: ve solicitudes publicadas por clientes y toma el servicio.\n'
+                    '• Operador: aprueba tecnicos, atiende tickets urgentes y supervisa ordenes.',
+                    style: TextStyle(fontSize: 12.5, height: 1.35),
+                  ),
                 ],
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             const Text('Selecciona tu rol para iniciar sesion o registrarte', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
             const SizedBox(height: 10),
             _RoleChoice(
@@ -199,7 +263,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                     phoneValue: _phone.text,
                     locationValue: _loc.text,
                   ),
-                  child: Text('Registrar y entrar como ${_selectedRole == UserRole.cliente ? "Cliente" : "Tecnico"}'),
+                  child: Text('Registrar y entrar como \${_selectedRole == UserRole.cliente ? "Cliente" : "Tecnico"}'),
                 ),
               ] else ...[
                 FilledButton(
@@ -213,7 +277,7 @@ class _AuthGatewayScreenState extends State<AuthGatewayScreen> {
                       );
                     }
                   },
-                  child: Text('Iniciar sesion como ${_selectedRole == UserRole.cliente ? "Cliente" : "Tecnico"}'),
+                  child: Text('Iniciar sesion como \${_selectedRole == UserRole.cliente ? "Cliente" : "Tecnico"}'),
                 ),
               ],
             ],
@@ -302,7 +366,7 @@ class _RoleShellState extends State<RoleShell> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('ManosCerca', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                Text('${st.role.name.toUpperCase()} · ${st.userName.split(" ").first}', style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                Text('\${st.role.name.toUpperCase()} · \${st.userName.split(" ").first}', style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
               ],
             ),
           ],
@@ -391,7 +455,7 @@ class TechRequestsFeedView extends StatelessWidget {
         const Text('SOLICITUDES DE CLIENTES', style: TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w800, fontSize: 12)),
         const SizedBox(height: 4),
         const Text('Clientes buscando tecnico', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
-        Text('Disponibles en ${st.location} · ${st.openRequestsCount} sin asignar', style: const TextStyle(color: Color(0xFF64748B))),
+        Text('Disponibles en \${st.location} · \${st.openRequestsCount} sin asignar', style: const TextStyle(color: Color(0xFF64748B))),
         const SizedBox(height: 14),
         ...st.clientRequests.map(
           (req) => Container(
@@ -404,12 +468,12 @@ class TechRequestsFeedView extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${req.id} · ${req.clientName}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    Text('\${req.id} · \${req.clientName}', style: const TextStyle(fontWeight: FontWeight.w800)),
                     Chip(label: Text(req.status)),
                   ],
                 ),
                 Text(req.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                Text('${req.category} · ${req.district} · S/ ${req.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
+                Text('\${req.category} · \${req.district} · S/ \${req.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
                 const SizedBox(height: 10),
                 if (req.assignedTechName == null)
                   FilledButton.icon(
@@ -421,7 +485,7 @@ class TechRequestsFeedView extends StatelessWidget {
                     label: const Text('Tomar servicio'),
                   )
                 else
-                  Text('Asignado a: ${req.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
+                  Text('Asignado a: \${req.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
               ],
             ),
           ),
@@ -469,7 +533,7 @@ class _ClientRequestViewState extends State<ClientRequestView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DropdownButtonFormField<String>(
-                value: _category,
+                initialValue: _category,
                 decoration: const InputDecoration(labelText: 'Especialidad requerida', border: OutlineInputBorder()),
                 items: st.specialties.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
                 onChanged: (v) => setState(() => _category = v ?? _category),
@@ -480,7 +544,7 @@ class _ClientRequestViewState extends State<ClientRequestView> {
                 decoration: const InputDecoration(labelText: 'Describe el problema', hintText: 'Ej. Formateo de laptop o cableado', border: OutlineInputBorder()),
               ),
               const SizedBox(height: 10),
-              Text('Presupuesto estimado: S/ ${_fee.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text('Presupuesto estimado: S/ \${_fee.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
               Slider(value: _fee, min: 25, max: 150, divisions: 25, onChanged: (v) => setState(() => _fee = v)),
               FilledButton.icon(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
@@ -509,11 +573,11 @@ class _ClientRequestViewState extends State<ClientRequestView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${r.id} · ${r.title}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text('\${r.id} · \${r.title}', style: const TextStyle(fontWeight: FontWeight.w700)),
                     Chip(label: Text(r.status)),
                   ],
                 ),
-                Text('Cliente: ${r.clientName} · S/ ${r.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
+                Text('Cliente: \${r.clientName} · S/ \${r.estimatedFee.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.5)),
                 const SizedBox(height: 8),
                 if (r.assignedTechName == null && approvedTechs.isNotEmpty)
                   Wrap(
@@ -525,13 +589,13 @@ class _ClientRequestViewState extends State<ClientRequestView> {
                               st.assignTechnicianToRequest(r.id, t);
                               widget.onCreatedGoOrder();
                             },
-                            child: Text('Asignar a ${t.name}'),
+                            child: Text('Asignar a \${t.name}'),
                           ),
                         )
                         .toList(),
                   )
                 else if (r.assignedTechName != null)
-                  Text('Tecnico asignado: ${r.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
+                  Text('Tecnico asignado: \${r.assignedTechName}', style: const TextStyle(color: Color(0xFF0A58CA), fontWeight: FontWeight.w700)),
               ],
             ),
           ),
@@ -586,7 +650,7 @@ class TechVerificationView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Tarifa minima (S/): ${st.minTariff.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text('Tarifa minima (S/): \${st.minTariff.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
               Slider(value: st.minTariff, min: 20, max: 120, divisions: 20, onChanged: st.setMinTariff),
             ],
           ),
@@ -607,13 +671,13 @@ class OperatorPanelView extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       children: [
         const Text('Todo bajo supervision', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
-        Text('Resumen de actividad · ${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
+        Text('Resumen de actividad · \${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
         const SizedBox(height: 14),
         Row(
           children: [
-            Expanded(child: _Kpi(value: '${st.activeTechniciansCount}', label: 'Tecnicos activos')),
+            Expanded(child: _Kpi(value: '\${st.activeTechniciansCount}', label: 'Tecnicos activos')),
             const SizedBox(width: 10),
-            Expanded(child: _Kpi(value: '${st.servicesTodayCount}', label: 'Servicios hoy')),
+            Expanded(child: _Kpi(value: '\${st.servicesTodayCount}', label: 'Servicios hoy')),
           ],
         ),
         const SizedBox(height: 12),
@@ -623,7 +687,7 @@ class OperatorPanelView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Ticket urgente · #1042 (${st.urgentTicketStatus})', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF92400E))),
+              Text('Ticket urgente · #1042 (\${st.urgentTicketStatus})', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF92400E))),
               TextButton(onPressed: st.attendUrgentTicket, child: const Text('Atender ticket ->')),
             ],
           ),
@@ -640,8 +704,8 @@ class OperatorPanelView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${t.initials} · ${t.name} (${t.approved ? "Aprobado" : "Pendiente"})', style: const TextStyle(fontWeight: FontWeight.w700)),
-                Text('${t.specialty} · ${t.docLabel} · ${t.receivedLabel}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12)),
+                Text('\${t.initials} · \${t.name} (\${t.approved ? "Aprobado" : "Pendiente"})', style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text('\${t.specialty} · \${t.docLabel} · \${t.receivedLabel}', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -674,12 +738,12 @@ class OrderTrackingView extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('ORDEN ${st.activeOrderId}', style: const TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w700, fontSize: 12)),
+            Text('ORDEN \${st.activeOrderId}', style: const TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w700, fontSize: 12)),
             Chip(label: Text(isDone ? 'Completado' : labels[st.stage.index])),
           ],
         ),
         const Text('Tu equipo, listo de nuevo', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
-        Text('${st.activeOrderTitle} · ${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
+        Text('\${st.activeOrderTitle} · \${st.location}', style: const TextStyle(color: Color(0xFF64748B))),
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(14),
@@ -725,7 +789,7 @@ class OrderTrackingView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Total S/ ${st.serviceTotal.toStringAsFixed(2)} | Comision S/ ${st.commission.toStringAsFixed(2)} | Neto S/ ${st.netTechnician.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text('Total S/ \${st.serviceTotal.toStringAsFixed(2)} | Comision S/ \${st.commission.toStringAsFixed(2)} | Neto S/ \${st.netTechnician.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
               FilledButton.icon(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),

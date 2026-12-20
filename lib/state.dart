@@ -4,11 +4,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'models.dart';
 
 class ManosCercaState extends ChangeNotifier {
-  static const _key = 'manoscerca_state_v3';
+  static const _key = 'manoscerca_state_v4';
 
   bool loaded = false;
+  bool seenWelcome = false;
 
-  // Sesion y registro por rol
   bool isLoggedIn = false;
   final Set<UserRole> registeredRoles = {UserRole.operador};
   UserRole role = UserRole.cliente;
@@ -137,6 +137,7 @@ class ManosCercaState extends ChangeNotifier {
     if (raw != null && raw.isNotEmpty) {
       try {
         final d = jsonDecode(raw) as Map<String, dynamic>;
+        seenWelcome = d['seenWelcome'] ?? false;
         isLoggedIn = d['isLoggedIn'] ?? false;
         role = UserRole.values[(d['role'] ?? 0).clamp(0, 2)];
         userName = d['userName'] ?? userName;
@@ -201,6 +202,7 @@ class ManosCercaState extends ChangeNotifier {
     await prefs.setString(
       _key,
       jsonEncode({
+        'seenWelcome': seenWelcome,
         'isLoggedIn': isLoggedIn,
         'registeredRoles': registeredRoles.map((e) => e.index).toList(),
         'role': role.index,
@@ -233,6 +235,19 @@ class ManosCercaState extends ChangeNotifier {
   void _log(String title, String detail) {
     logs.insert(0, ActivityLog(time: _now(), title: title, detail: detail));
     if (logs.length > 50) logs = logs.sublist(0, 50);
+  }
+
+  void completeWelcome() {
+    seenWelcome = true;
+    _save();
+    notifyListeners();
+  }
+
+  void reopenWelcome() {
+    seenWelcome = false;
+    isLoggedIn = false;
+    _save();
+    notifyListeners();
   }
 
   bool isRoleRegistered(UserRole r) => registeredRoles.contains(r);
@@ -299,7 +314,7 @@ class ManosCercaState extends ChangeNotifier {
 
   void logout() {
     isLoggedIn = false;
-    _log('Cerrar sesion', 'Volvio a la portada de ManosCerca');
+    _log('Cerrar sesion', 'Volvio a iniciar sesion por rol');
     _save();
     notifyListeners();
   }
@@ -396,7 +411,6 @@ class ManosCercaState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Tecnico toma una solicitud publicada por un cliente
   void takeRequestAsTech(String requestId) {
     final idx = clientRequests.indexWhere((r) => r.id == requestId);
     if (idx == -1) return;
@@ -426,7 +440,6 @@ class ManosCercaState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Cliente asigna manualmente un tecnico aprobado a su solicitud
   void assignTechnicianToRequest(String requestId, TechnicianItem tech) {
     final idx = clientRequests.indexWhere((r) => r.id == requestId);
     if (idx == -1) return;
